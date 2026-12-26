@@ -14,8 +14,8 @@
 :root{color-scheme:light;--bg:#FAFAF7;--ink:#111110;--mut:#66645E;--yellow:#FFD60A;--chili:#E4472B;--leaf:#1F7A4D;--line:#E8E6DF;--card:#FFFFFF;
 --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb);overflow-x:hidden}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb);overflow-x:hidden;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--chili);outline-offset:2px}
@@ -54,8 +54,8 @@ nav a{padding:11px 0;font-weight:500}
 .tile.photo.dk::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000a)}
 .fan .tile,.casc .tile,.stack .tile{box-shadow:0 18px 40px -12px #0005}
 .tile.photo b{z-index:2}
-.tile.photo:not(.dk) b{right:auto;left:9px;bottom:9px;background:#fff;border-radius:99px;padding:5px 10px;font-size:.8rem;white-space:nowrap;max-width:calc(100% - 18px)}
-.gal .tile.photo:not(.dk) b{font-size:.68rem;padding:4px 8px}
+.tile.photo:not(.dk)>b{color:var(--ink);right:auto;left:9px;bottom:9px;background:#fff;border-radius:99px;padding:5px 10px;font-size:.8rem;white-space:nowrap;max-width:calc(100% - 18px)}
+.gal .tile.photo:not(.dk)>b{font-size:.68rem;padding:4px 8px}
 .bubble{position:absolute;z-index:6;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff;background:var(--ink);white-space:nowrap}
 .bubble::after{content:"";position:absolute;left:14px;bottom:-6px;border:6px solid transparent;border-top-color:inherit;border-bottom:0;border-top-color:var(--b,#111110)}
 
@@ -65,13 +65,6 @@ nav a{padding:11px 0;font-weight:500}
 .split{display:grid;gap:30px}
 .casc{position:relative;height:330px}
 .casc .tile{position:absolute;width:42%;max-width:180px;box-shadow:0 12px 26px #0002}
-
-.banner{position:relative;margin-top:24px;border-radius:24px;background:var(--chili);height:360px;overflow:hidden}
-.banner .art{position:absolute;inset:0}
-.banner .btn{position:absolute;left:16px;bottom:16px}
-
-.chips{display:flex;gap:10px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
-.chips span{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 18px;font-weight:700}
 
 .statement{position:relative}
 .statement p{font:600 clamp(1.7rem,7vw,2.9rem)/1.22 var(--fd);letter-spacing:-.02em}
@@ -85,7 +78,8 @@ nav a{padding:11px 0;font-weight:500}
 .folder{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:12px}
 .tabs{display:flex;justify-content:space-between;font-weight:700;padding:4px 8px 10px}
 .tabs2{background:var(--ink);color:#fff;border-radius:16px 16px 0 0;padding:10px 16px;font-weight:700;width:62%}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:4px solid var(--ink);padding-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stack .tile>b,.grid3 .tile>b{font-size:.68rem!important;padding:4px 8px!important;left:7px!important;bottom:7px!important}
 .grid3 .tile{border-radius:12px;aspect-ratio:1}
 .grid3 .tile .art{inset:8%;width:84%;height:84%}
 
@@ -96,36 +90,13 @@ nav a{padding:11px 0;font-weight:500}
 .crowd .mid{padding:44px 20px}
 
 .cards{display:grid;gap:14px;margin-top:30px}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.fc .pic{height:200px}
-.fc .txt{padding:18px}
-.fc .txt p{color:var(--mut);margin:6px 0 14px}
-.fc.dark{background:var(--ink);color:#fff;padding:26px 20px;text-align:center;font:800 1.7rem/1.35 var(--fd)}
-.fc.dark span{display:block;opacity:.35}
-
-.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
-.scroller figure{flex:0 0 68%;max-width:260px;scroll-snap-align:start}
-.scroller .tile{aspect-ratio:1}
-.scroller figcaption{margin-top:10px;font-weight:700;border-bottom:2px solid var(--line);padding-bottom:10px}
-.arrows{display:flex;gap:8px;margin-top:10px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
-
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .gal .tile{border-radius:14px}
 .gal .tile b{font-size:.85rem}
 .gal .tile .art{inset:10% 6%;width:88%;height:80%}
 .gal .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gal .big b{display:block;font-size:1.5rem}
-.big2 .ph{object-position:50% 70%}
 .gal .big .art{inset:8% 6% 22%;height:70%}
-
-.plans{display:grid;gap:12px;margin-top:28px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.plan.hot{background:var(--yellow);border-color:var(--yellow)}
-.plan .price{font:800 1.9rem var(--fd);margin:8px 0 4px}
-.plan ul{list-style:none;margin:12px 0 18px}
-.plan li{padding:8px 0;border-top:1px solid #0001}
-.plan .btn{width:100%;justify-content:center}
 
 .band{background:var(--yellow);border-radius:24px;margin:0 12px;padding:34px 0 24px;overflow:hidden}
 .strip{display:flex;gap:16px;align-items:center;white-space:nowrap;justify-content:center;font:800 2.2rem var(--fd);letter-spacing:-.02em}
@@ -133,21 +104,11 @@ nav a{padding:11px 0;font-weight:500}
 .band .icons{justify-content:center;max-width:240px;margin-inline:auto}
 .band .icons span{background:#fff}
 
-.duo{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.big2{position:relative;border-radius:24px;min-height:470px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden}
-.big2 .art{position:absolute;top:10px;left:10%;width:80%;height:46%}
-.big2>*:not(.ph){position:relative;z-index:2}
-.big2.shade::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#000d);z-index:1}
-.big2.fade::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#FAFAF7 62%);z-index:1}
-.big2 p{margin:8px 0 16px;max-width:30ch}
-
 footer{background:#F0EEE7;padding:40px 20px 100px}
 .fg{max-width:1120px;margin:0 auto;display:grid;gap:26px}
 .fg ul{list-style:none;columns:2}
 .fg li a{display:block;padding:7px 0}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--yellow);color:var(--ink);border-color:var(--yellow);box-shadow:0 8px 20px #0003}
-#toast{position:fixed;left:16px;right:16px;bottom:76px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;max-width:420px;margin:auto}
-#toast[hidden]{display:none}
 
 @media(min-width:820px){
  #menuBtn{display:none}
@@ -156,13 +117,8 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  .fan{max-width:820px;height:280px}.fan .tile{width:150px;transform:translateX(calc(-50% + var(--x)*1.55)) rotate(var(--r))}
  .split{grid-template-columns:1fr 1.15fr;align-items:center}
  .casc{height:400px}
- .banner{height:460px}
- .cards{grid-template-columns:repeat(4,1fr)}.fc.dark{display:flex;flex-direction:column;justify-content:center;font-size:1.45rem}
- .scroller{margin-inline:0;padding-inline:0;scroll-padding:0}.scroller figure{flex-basis:260px}
  .gal{grid-template-columns:repeat(6,1fr)}
  .band .icons{max-width:none}
- .plans{grid-template-columns:repeat(3,1fr);align-items:start}
- .duo{grid-template-columns:1fr 1fr}
  .fg{grid-template-columns:2fr 1fr}
  .row{margin:0;gap:22px}.row span{width:112px;height:138px}
 }
@@ -171,7 +127,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 /* ---------- motion: only transform and opacity move, so phones stay smooth ---------- */
 .ph{transition:opacity .5s}
 .ph.wait{opacity:0}
-.tile.photo,.row span,.banner,.big2{background-size:cover;background-position:center}
+.tile.photo,.row span{background-size:cover;background-position:center}
 .btn,#menuBtn,.arrows button{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn:active,#menuBtn:active,.arrows button:active{transform:scale(.94)}
 .w{display:inline-block}
@@ -211,106 +167,345 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  8%{opacity:1}48%{opacity:1;transform:translate3d(calc(var(--dx)*.35),0,0) rotate(calc(var(--dr)*.3));animation-timing-function:cubic-bezier(.1,.5,.4,1)}
  66%{transform:translate3d(calc(var(--dx)*.15),-46px,0) rotate(calc(var(--dr)*.1));animation-timing-function:cubic-bezier(.6,0,.9,.5)}
  82%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.4,1)}91%{transform:translate3d(0,-11px,0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{opacity:1;transform:none}}
-.anim .pic .art{transform:scale(.5) translateY(-60%);opacity:0}
-.anim .in .pic .art{animation:pin 1s .25s both}
-@keyframes pin{0%{opacity:0;transform:translate3d(0,-110%,0);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}50%{transform:translate3d(0,0,0) scale(1.08,.9);animation-timing-function:cubic-bezier(.1,.5,.4,1)}70%{transform:translate3d(0,-9%,0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{opacity:1;transform:none}}
 .scrub{will-change:transform}
+/* hero lines, one after another; the main tagline gets its own yellow block */
+.says{display:grid;min-height:3.1em;align-items:center}
+.say{grid-area:1/1;visibility:hidden}
+.say.main{visibility:visible}
+.say.on:not(.main){visibility:hidden}
+.anim .say,.anim .say.main,.anim .say.on:not(.main){visibility:visible;pointer-events:none}
+.box{display:inline-block;position:relative;padding:.16em .34em .22em;font-size:1.12em;z-index:0}
+.box::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yellow);border-radius:.24em;box-shadow:0 .07em 0 var(--ink)}
+.anim .say .w{transition:opacity .28s ease-in,transform .34s ease-in;transition-delay:calc(var(--i)*22ms);transform:translate3d(0,-.5em,0)}
+.anim .say.pre .w{transition:none;transform:translate3d(0,.6em,0)}
+.anim .say.on .w{opacity:1;transform:none;transition:opacity .45s ease-out,transform .7s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--i)*85ms + 160ms)}
+.anim .box{transform:rotate(-2deg)}
+.anim .box::before{transform:scale(0,1);transform-origin:0 50%;opacity:0;transition:opacity .2s .1s,transform .3s ease-in}
+.anim .say.on .box::before{transform:none;opacity:1;transition:transform .55s cubic-bezier(.2,1.25,.4,1)}
+.swap{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit}
+.swap>.tile{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:inherit;grid-area:auto!important}
 /* weak phone: same show, lighter paint */
 .lite .trav .tile,.lite .tile{box-shadow:none}
-/* the floating button waits until the opening buttons have scrolled away */
-.anim .fab{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
-.anim .fab.rest{transform:translate3d(0,90px,0);opacity:0;pointer-events:none}
+/* ---------- choose as you go ---------- */
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;font-weight:700;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.pick:active{transform:scale(.95)}
+.pick::before{content:"+";font:800 1.25rem/1 var(--fd)}
+.pick[aria-pressed=true]{background:var(--ink);color:#fff}
+.pick[aria-pressed=true]::before,.mini[aria-pressed=true] i::before{content:"";width:12px;height:7px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.svcs{display:grid;gap:18px;margin-top:30px}
+.svc{background:var(--card);border:2px solid var(--line);border-radius:26px;overflow:hidden;transition:border-color .25s}
+.svc:has([aria-pressed=true]),.plan:has([aria-pressed=true]){border-color:var(--ink)}
+.view{position:relative;aspect-ratio:1;overflow:hidden;background:var(--ink)}
+.svc .txt{padding:20px}
+.svc h3{font-size:1.7rem}
+.svc .txt p{margin:8px 0 0}
+.svc .who{color:var(--mut);font-size:.95rem;margin-bottom:18px!important}
+/* logo landing on real things */
+.fade,.fade .ph{position:absolute;inset:0}
+.fade{opacity:0;transition:opacity .6s;background-size:cover}
+.fade.on{opacity:1}
+.fade .ph{transform:scale(1.14)}
+.fade.on .ph{transform:scale(1);transition:transform 3.4s cubic-bezier(.15,.7,.3,1),opacity .5s}
+/* feed */
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px;height:100%;background:var(--yellow)}
+.col{animation:up 26s linear infinite;animation-play-state:paused}
+.col:nth-child(2){animation-direction:reverse;animation-duration:32s}
+.col .tile{margin-bottom:10px;aspect-ratio:4/5;border-radius:14px}
+.run .col,.run .long{animation-play-state:running}
+@keyframes up{to{transform:translate3d(0,-50%,0)}}
+/* reel */
+.reel{display:grid;place-items:center;height:100%;background:#1d1c19}
+.vid{position:relative;height:92%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;box-shadow:0 0 0 5px #000,0 20px 50px #0009}
+.vid .fade .ph{transform:scale(1.35) translate3d(4%,-3%,0)}
+.vid .fade.on .ph{transform:scale(1.08);transition:transform 2.6s linear}
+.vid::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#000c)}
+.cap{position:absolute;z-index:2;left:14px;right:14px;bottom:34px;color:#fff;font:800 1.45rem/1.05 var(--fd);opacity:0;transform:translate3d(0,16px,0);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.cap.on{opacity:1;transform:none;transition-delay:.25s}
+.prog{position:absolute;z-index:3;left:14px;right:14px;bottom:16px;height:4px;border-radius:9px;background:#fff5;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:0 0}
+/* websites in phones */
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-start;height:100%;padding-top:26px;background:linear-gradient(160deg,#ffe566,var(--yellow))}
+.phone{flex:0 0 43%;height:112%;border-radius:26px;border:6px solid var(--ink);overflow:hidden;background:var(--ink);box-shadow:0 24px 40px -14px #0007}
+.phone:nth-child(2){margin-top:34px}
+.long{display:block;width:100%;height:auto;animation:page var(--d,20s) cubic-bezier(.45,0,.55,1) infinite alternate;animation-play-state:paused}
+@keyframes page{0%,8%{transform:none}100%{transform:translate3d(0,var(--to,-70%),0)}}
+/* same photo, two results */
+.ba{position:relative;margin-top:26px;aspect-ratio:4/5;max-height:640px;width:100%;border-radius:26px;overflow:hidden;background:var(--ink);touch-action:pan-y}
+.ba>div{position:absolute;inset:0;overflow:hidden}
+.ba .aft{background:#2a1d12;z-index:0}
+.ba .aft::after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,transparent 42%,transparent 60%,#000b)}
+.ba .aft p{position:absolute;z-index:2;color:#fff;left:7%;right:7%;font-family:var(--fd)}
+.ba .aft .a1{top:6%;font-weight:800;font-size:clamp(2.6rem,12vw,5rem);line-height:.92;letter-spacing:-.03em;text-align:right}
+.ba .aft .a1 em{font-style:normal;color:var(--yellow)}
+.ba .aft .a2{bottom:17%;text-align:right;font-weight:700;font-size:1.05rem}
+.ba .aft .a2 span{display:inline-block;background:var(--yellow);color:var(--ink);border-radius:99px;padding:8px 16px}
+.ba .bef{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .bef .ph{filter:saturate(.4) brightness(.8) contrast(.8)}
+.ba .knob{position:absolute;inset:0 auto 0 var(--x,50%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.ba .knob::after{content:"\2190 \2192";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:99px;padding:12px 13px;font-weight:800;white-space:nowrap;box-shadow:0 6px 20px #0006}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.ba:focus-within{outline:3px solid var(--chili);outline-offset:3px}
+.ba .lb{position:absolute;bottom:14px;background:#fff;border-radius:99px;padding:5px 13px;font-size:.82rem;font-weight:700}
+/* chat */
+.chat{background:#EFE9DD;border-radius:26px;border:8px solid var(--ink);overflow:hidden}
+.who2{display:flex;align-items:center;gap:10px;background:var(--card);padding:10px 14px;font:800 1.1rem var(--fd);position:relative;z-index:2}
+.talk{padding:16px 14px;display:flex;flex-direction:column;gap:9px;justify-content:flex-end;overflow:hidden}
+.anim .talk{height:460px}
+.msg{flex:none;max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:#fff;align-self:flex-start}
+.msg.me{background:#D5F5C9;align-self:flex-end;border-radius:18px 18px 5px 18px}
+.anim .talk .msg:not(.on){display:none}
+.steps{list-style:none;margin-top:24px}
+.steps li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.steps b{font:800 1.9rem/1 var(--fd);min-width:1.1em}
+.steps strong{display:block}.steps span{color:var(--mut)}
+/* our websites */
+.works{display:grid;gap:34px;margin-top:30px}
+.shot{position:relative;display:block;border-radius:20px;overflow:hidden;background:var(--ink);padding-top:30px;box-shadow:0 26px 60px -26px #0008}
+.shot::before{content:"";position:absolute;left:14px;top:11px;width:9px;height:9px;border-radius:50%;background:#fff6;box-shadow:16px 0 #fff6,32px 0 #fff6}
+.shot div{aspect-ratio:16/11;overflow:hidden}
+.work h3{font-size:1.7rem;margin-top:18px}
+.work p{color:var(--mut);margin-top:4px}
+.work blockquote{font:600 1.3rem/1.3 var(--fd);margin:14px 0 4px}
+.work .go{display:inline-block;margin-top:12px;font-weight:700;border-bottom:3px solid var(--yellow)}
+/* small services */
+.minis{display:grid;gap:10px;margin-top:26px}
+.mini{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 14px 10px 10px;width:100%;transition:border-color .2s,background .2s}
+.mini .th{position:relative;flex:none;width:68px;height:68px;border-radius:13px;overflow:hidden;background-size:cover}
+.mini strong{display:block;font:800 1.12rem/1.1 var(--fd)}
+.mini span span{color:var(--mut);font-size:.93rem}
+.mini i{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 1.2rem/1 var(--fd)}
+.mini i::before{content:"+"}
+.mini[aria-pressed=true]{border-color:var(--ink);background:#FFF6C9}
+.mini[aria-pressed=true] i{background:var(--ink);color:#fff}
+/* packages */
+.plans{display:grid;gap:14px;margin-top:28px}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.plan.hot{background:var(--yellow);border-color:var(--yellow)}
+.plan h3{font-size:2rem}
+.plan .when{font-weight:700;margin-top:2px}
+.plan ul{list-style:none;margin:14px 0 20px}
+.plan li{padding:9px 0;border-top:1px solid #0002}
+.plan .pick{margin-top:auto}
+.note{color:var(--mut);margin-top:16px;max-width:60ch}
+/* people */
+.duo{display:grid;gap:14px;margin-top:28px}
+.person{border-radius:26px;padding:26px 22px 24px;background:var(--ink);color:#fff}
+.person.y{background:var(--yellow);color:var(--ink)}
+.person b{display:block;font:800 clamp(3.2rem,16vw,5.4rem)/.95 var(--fd);letter-spacing:-.04em}
+.person p{margin-top:14px;font-size:1.08rem}
+/* questions */
+.faq{border-top:2px solid var(--line)}
+.faq:last-child{border-bottom:2px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font:800 1.22rem/1.2 var(--fd);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.6rem}
+.faq[open] summary::after{content:"\2013"}
+.faq p{color:var(--mut);max-width:56ch;margin-bottom:14px}
+.faq .pick{width:auto;min-height:42px;margin-bottom:18px}
+/* last step */
+.final{background:var(--ink);color:#fff;border-radius:30px;margin:28px 12px 0;padding:44px 20px;max-width:none}
+.final .in2{max-width:1056px;margin:0 auto;display:grid;gap:28px}
+.final h2{font-size:clamp(2.4rem,10vw,4.2rem)}
+.final .sub{color:#fffb}
+.final label{display:block;font-weight:700;margin-top:14px}
+.final input{display:block;width:100%;margin-top:6px;min-height:50px;border-radius:14px;border:2px solid #fff3;background:#fff1;color:#fff;font:inherit;padding:0 16px}
+.final input:focus{border-color:var(--yellow);outline:0}
+.slip{background:#D5F5C9;color:var(--ink);border-radius:22px 22px 6px 22px;padding:18px;white-space:pre-line;overflow-wrap:anywhere;align-self:start}
+.final .btn{width:100%;justify-content:center;min-height:58px;font-size:1.12rem;margin-top:18px}
+/* the button that follows you */
+.gap,.fix{position:relative;z-index:2}
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:460px}
+.gap>div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 14px}
+.gap>.no{background:var(--ink);border-color:var(--ink);color:#fff}
+.gap strong{font:800 1.08rem/1.1 var(--fd)}
+.gap ul{list-style:none;margin-top:10px}
+.gap li{position:relative;padding:5px 0 5px 24px;font-size:.97rem;line-height:1.3}
+.gap li::before{content:"";position:absolute;left:2px;top:9px;width:11px;height:6px;border:solid var(--leaf);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.gap .no li::before,.gap .no li::after{content:"";position:absolute;left:1px;top:12px;width:14px;height:3px;border:0;border-radius:3px;background:var(--yellow);transform:rotate(45deg)}
+.gap .no li::after{transform:rotate(-45deg)}
+.fix{font:800 1.3rem/1.2 var(--fd);margin-top:18px}
+.fab{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.fab.rest{transform:translate3d(0,90px,0);opacity:0;pointer-events:none}
+.fab.full b,.fab.full span{white-space:nowrap}
+.fab.full{left:16px;justify-content:space-between;background:var(--ink);color:#fff;border-color:var(--ink);min-height:56px}
+.fab.full b{background:var(--yellow);color:var(--ink);border-radius:99px;padding:6px 14px}
+@media(min-width:820px){
+ .svcs{grid-template-columns:1fr 1fr;gap:22px}.works,.duo{grid-template-columns:1fr 1fr}
+ .minis{grid-template-columns:1fr 1fr 1fr}.plans{grid-template-columns:repeat(3,1fr)}
+ .gal{grid-template-columns:repeat(6,1fr)}
+ .ba{aspect-ratio:16/10}.ba .aft .a1{font-size:6rem}
+ .final{margin-inline:32px;padding:80px 40px}.final .in2{grid-template-columns:1.1fr 1fr;align-items:center}
+ .fab.full{left:auto;gap:26px}
+}
+@media(min-width:820px){.says{min-height:2.1em}.center .fan{margin-top:14px;height:262px}#top>section:first-child{padding-top:26px!important}}
+@media(max-width:819px){.view{aspect-ratio:1/1.05}}
 </style>
 </head>
 <body>
 <header><div class="bar">
  <a class="logo" href="#top"><img src="img/logo.webp" alt="BrandBhai" width="58" height="62"></a>
  <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
- <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Sample work</a><a href="#packages">Packages</a><a href="#contact">Contact</a></nav>
+ <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Hamara kaam</a><a href="#packages">Packages</a><a href="#final">Free mashwara</a></nav>
 </div></header>
 <main id="top">
 
 <section class="center" style="padding-top:44px">
- <h1>Aap ka kaam zabardast. Ab nazar bhi aaye.</h1>
+ <h1 class="says" id="says" aria-label="BrandBhai: From Local to Known">
+  <span class="say on">Hum Banayein, Aap Kamayein</span>
+  <span class="say">We Make You Famous</span>
+  <span class="say main"><span class="box">From Local to Known</span></span>
+  <span class="say">Branding Done Right</span>
+  <span class="say">Aap ka kaam zabardast. Ab nazar bhi aaye.</span>
+ </h1>
  <div class="fan" id="fan"></div>
- <p class="sub">Karachi ke chhote karobaron ke liye branding, social media aur online presence.</p>
- <div class="btns"><a class="btn wa" href="#">WhatsApp karein</a><a class="btn o" href="#services">Services dekhein</a></div>
+ <p class="sub">Logo, social media, AI reels aur website. Karachi ke har karobar ke liye, sab ek hi jagah se.</p>
 </section>
 
 <section class="split" id="services">
  <div>
-  <p class="eyebrow">Hamari services</p>
-  <h2>Banayein,<br><span class="hl">chamkayein</span> aur<br>barhein.</h2>
-  <p class="sub">Logo se le kar Google Maps tak. Aap dukaan sambhalein, online kaam hum sambhalein.</p>
-  <div class="btns"><a class="btn wa" href="#">Baat karein</a><a class="btn o" href="#packages">Packages</a></div>
+  <p class="eyebrow">Asal masla</p>
+  <h2>Maal achha hai. Bas <span class="hl">log nahi jaante.</span></h2>
+  <p class="sub">Zyada tar karobar bohat bara ban sakte hain. Woh sirf is liye ruk jate hain ke apne mohalle se bahar unhe koi dekhta hi nahi.</p>
+  <div class="gap">
+   <div><strong>Aap ke paas hai</strong><ul><li>Achha product</li><li>Roz ki mehnat</li><li>Mohalle ka bharosa</li></ul></div>
+   <div class="no"><strong>Kami kya hai</strong><ul><li>Online pehchaan</li><li>Sahi marketing</li><li>Naye customer</li></ul></div>
+  </div>
+  <p class="fix">Yeh kami hum poori karte hain.</p>
  </div>
  <div class="casc" id="casc"></div>
 </section>
 
-<section>
- <p class="eyebrow">Har qisam ka karobar</p>
- <h2>Aap ki dukaan,<br>aap ki pehchaan.</h2>
- <div class="banner"><div id="bannerArt"></div><span class="tag">STOCK PHOTO</span><a class="btn y" href="#work">Sample dekhein</a></div>
+<section style="padding-top:10px">
+ <p class="eyebrow">Pehla qadam</p>
+ <h2>Aap ko kya chahiye?</h2>
+ <p class="sub">Jo chahiye us par tap karein. Ek se zyada bhi chun sakte hain.</p>
+ <div class="svcs">
+  <article class="svc"><div class="view"><div class="phones"><div class="phone"><img class="long" src="img/glory-m.webp" width="420" height="2692" alt="Glory Haven ki website phone par" loading="lazy" decoding="async" style="--to:-78%"></div><div class="phone"><img class="long" src="img/guardian-m.webp" width="420" height="2692" alt="The Guardian Academy ki website phone par" loading="lazy" decoding="async" style="--to:-78%;--d:24s"></div></div></div><div class="txt"><h3>Website</h3><p>Ek link jahan customer sab kuch dekhe aur seedha WhatsApp kare.</p><p class="who">Jo sirf Instagram par nahi rehna chahte.</p><button class="pick" type="button" data-pick="major" data-v="Website" aria-pressed="false"><span>Mujhe yeh chahiye</span></button></div></article>
+  <article class="svc"><div class="view"><div class="feed" id="vFeed"></div></div><div class="txt"><h3>Social media</h3><p>Aap ka page hum chalate hain: design, caption aur time par post.</p><p class="who">Jin ke paas roz post karne ka waqt nahi.</p><button class="pick" type="button" data-pick="major" data-v="Social media" aria-pressed="false"><span>Mujhe yeh chahiye</span></button></div></article>
+  <article class="svc"><div class="view"><div class="reel"><div class="vid" id="vReel"></div></div></div><div class="txt"><h3>AI video reels</h3><p>Chhoti, tez videos jo scroll karta haath rok dein. Mehnge shoot ke baghair.</p><p class="who">Jin ka product dekhte hi pasand aata hai.</p><button class="pick" type="button" data-pick="major" data-v="AI video reels" aria-pressed="false"><span>Mujhe yeh chahiye</span></button></div></article>
+  <article class="svc"><div class="view"><div id="vLogo"></div></div><div class="txt"><h3>Logo aur branding</h3><p>Logo, rang aur ek jaisa look: board, bag, card aur page, har jagah.</p><p class="who">Naya karobar, ya purana jo ab bara dikhna chahta hai.</p><button class="pick" type="button" data-pick="major" data-v="Logo aur branding" aria-pressed="false"><span>Mujhe yeh chahiye</span></button></div></article>
+ </div>
 </section>
 
-<section style="padding-block:20px">
- <h3>In platforms par kaam</h3>
- <div class="chips"><span>Google Maps</span><span>WhatsApp Business</span><span>Instagram</span><span>Facebook</span><span>Foodpanda (food)</span></div>
+<section>
+ <p class="eyebrow">Khud dekhein</p>
+ <h2>Photo wohi. Farq design ka.</h2>
+ <p class="sub">Ungli se line khinchein.</p>
+ <div class="ba" id="ba" style="--x:50%">
+  <div class="aft"><span data-ph="cake"></span><p class="a1">Meetha<br>to <em>banta</em><br>hai.</p><p class="a2"><span>Aaj hi order karein</span></p></div>
+  <div class="bef"><span data-ph="cake"></span></div>
+  <span class="lb" style="left:14px">Aam photo</span><span class="lb" style="right:14px;background:var(--yellow)">BrandBhai post</span>
+  <i class="knob"></i><input type="range" min="0" max="100" value="50" aria-label="Aam photo aur BrandBhai post ka farq dekhein">
+ </div>
 </section>
 
 <section class="statement center">
  <div class="stack" id="stack"></div>
- <p>Chahe aap <span class="ic" data-a="salon"></span> salon chalayein ya <span class="ic" data-a="grocery"></span> dukaan, hum aap ko <em>mohalle se aage</em> <span class="ic" data-a="pin"></span> pohanchane mein madad karte hain.</p>
+ <p>Chahe aap <span class="ic" data-a="salon"></span> salon chalayein ya <span class="ic" data-a="grocery"></span> dukaan, hum aap ka naam <em>mohalle se aage</em> <span class="ic" data-a="up"></span> le jane mein sath dete hain.</p>
 </section>
 
 <section class="split">
  <div>
-  <p class="eyebrow">Hamara tareeqa</p>
-  <h2>Sirf design nahi, asal madad.</h2>
-  <p class="sub">Bade bhai ki tarah: seedhi baat, simple kaam, aur har qadam par saath.</p>
+  <p class="eyebrow">Ek hi pehchaan</p>
+  <h2>Bag se Instagram tak, ek hi logo.</h2>
+  <p class="sub">Customer jahan bhi dekhe, usay aap hi yaad aayein. Bag, card, cup aur page, sab par aap ka naam.</p>
   <div class="icons" id="icons1"></div>
  </div>
  <div class="folder">
-  <div class="tabs"><span>Brand kit</span><span style="color:var(--mut)">Sample</span></div>
-  <div class="tabs2">Sample Store</div>
   <div class="grid3" id="kit"></div>
+ </div>
+</section>
+
+<section class="split" id="how">
+ <div>
+  <p class="eyebrow">Kaam kaise hota hai</p>
+  <h2>Bas ek WhatsApp chat.</h2>
+  <ol class="steps">
+   <li><b>1</b><div><strong>Baat karein</strong><span>Karobar kya hai, aur chahiye kya. Mashwara free hai.</span></div></li>
+   <li><b>2</b><div><strong>Plan aur rate dekhein</strong><span>Kaam shuru hone se pehle sab saaf. Baad mein koi hairani nahi.</span></div></li>
+   <li><b>3</b><div><strong>OK karein</strong><span>Hum banate hain, aap WhatsApp par dekhte hain.</span></div></li>
+  </ol>
+ </div>
+ <div class="chat">
+  <div class="who2"><img src="img/logo.webp" alt="" width="34" height="36"><strong>BrandBhai</strong></div>
+  <div class="talk" id="chat">
+   <p class="msg me">Assalam o Alaikum! Apni bakery ke liye website aur page dono chahiye.</p>
+   <p class="msg">Wa alaikum assalam! Zaroor. Bakery kahan hai, aur kitne arse se chal rahi hai?</p>
+   <p class="msg me">Nazimabad mein, 6 saal ho gaye. Lekin customer sirf mohalle ke hain.</p>
+   <p class="msg">Samajh gaya. Abhi online kuch hai, Instagram ya website?</p>
+   <p class="msg me">Instagram hai, par post karne ka waqt nahi milta.</p>
+   <p class="msg">Phir aap ke liye Famous package theek rahega: har mahine 8 posts aur 2 reels. Website alag se bana denge.</p>
+   <p class="msg me">Achha. Aur rate?</p>
+   <p class="msg">Yeh raha poora plan aur rate. Aaram se dekh lein, koi jaldi nahi.</p>
+   <p class="msg me">Theek laga. Design pehle dekh sakta hoon?</p>
+   <p class="msg">Bilkul. Pehla design yahin bhejenge. Aap OK karenge, tab aage barhenge.</p>
+   <p class="msg me">Done. Shuru karein bhai!</p>
+   <p class="msg">Bismillah! Aap bakery sambhalein, online kaam ab hamara.</p>
+  </div>
+ </div>
+</section>
+
+<section id="work">
+ <p class="eyebrow">Hamara kaam</p>
+ <h2>Yeh websites hum ne banayi hain.</h2>
+ <p class="sub">Tap karein aur asli website khud dekh lein.</p>
+ <div class="works">
+  <article class="work" data-owner="M. Ibrahim Chishti"><a class="shot" href="https://www.theguardianacademi.com/" target="_blank" rel="noopener" aria-label="The Guardian Academy ki website kholein"><div><img class="long" src="img/guardian-d.webp" width="1000" height="2125" alt="The Guardian Academy ki website" loading="lazy" decoding="async" style="--to:-67%;--d:16s"></div></a><h3>The Guardian Academy</h3><p>Islamic school, North Nazimabad, Karachi</p><p><strong style="color:var(--ink)">M. Ibrahim Chishti</strong></p><a class="go" href="https://www.theguardianacademi.com/" target="_blank" rel="noopener">Website kholein</a></article>
+  <article class="work" data-owner="Fatima Nazeer"><a class="shot" href="https://www.gloryhaven.online/" target="_blank" rel="noopener" aria-label="Glory Haven ki website kholein"><div><img class="long" src="img/glory-d.webp" width="1000" height="2125" alt="Glory Haven ki website" loading="lazy" decoding="async" style="--to:-67%;--d:16s"></div></a><h3>Glory Haven</h3><p>Perfume brand, order seedha WhatsApp par</p><p><strong style="color:var(--ink)">Fatima Nazeer</strong></p><a class="go" href="https://www.gloryhaven.online/" target="_blank" rel="noopener">Website kholein</a></article>
  </div>
 </section>
 
 <section class="crowd center">
  <div class="row" data-row="ring,grocery,shoes,pharmacy,salon,sofa,food"></div>
- <div class="mid"><h2>Har karobar ke liye jagah hai</h2><p class="sub">Dukaan, salon, gym, clinic, bakery, restaurant ya koi aur kaam.</p></div>
+ <div class="mid"><h2>Kaam koi bhi ho, naam banta hai.</h2><p class="sub">Dukaan, salon, gym, clinic, bakery, school ya restaurant.</p></div>
  <div class="row rev" style="--d:64s" data-row="book,food,kurta,cake,gym,ring,mobile"></div>
 </section>
 
-<section class="center">
- <p class="eyebrow">Kya kya hota hai</p>
- <h2>Har dukaan ki ek kahani hai</h2>
- <div class="cards" style="text-align:left">
-  <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#111110" data-art="reel"></div><div class="txt"><h3>AI video reels</h3><p>Aap ke products aur kaam ki chhoti, tez videos.</p><a class="btn o wa" href="#">Poochein</a></div></article>
-  <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#FFD60A" data-art="pin"></div><div class="txt"><h3>Google Maps setup</h3><p>Aas paas ke log aap ko dhoond sakein.</p><a class="btn o wa" href="#">Poochein</a></div></article>
-  <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#EFE9DA" data-art="phone"></div><div class="txt"><h3>WhatsApp Business</h3><p>Catalog, timing aur orders ek jagah.</p><a class="btn o wa" href="#">Poochein</a></div></article>
-  <article class="fc dark"><span>Logo</span><span style="opacity:.6">Rate list / menu</span>Aap ki pehchaan<span style="opacity:.6">Posts aur ads</span><span>Website</span></article>
+<section style="padding-top:20px"><div class="gal" id="gal"></div></section>
+
+<section id="extra">
+ <p class="eyebrow">Dusra qadam</p>
+ <h2>Sath mein kuch aur?</h2>
+ <p class="sub">Chhote kaam, jo bara farq dalte hain.</p>
+ <div class="minis">
+  <button class="mini" type="button" data-pick="minor" data-v="Ads chalana" aria-pressed="false"><span class="th" data-ph="shoes"></span><span><strong>Ads chalana</strong><span>Aap ke ilaqe ke logon tak post</span></span><i></i></button>
+  <button class="mini" type="button" data-pick="minor" data-v="WhatsApp Business" aria-pressed="false"><span class="th" data-ph="mobile"></span><span><strong>WhatsApp Business</strong><span>Profile, catalog aur auto reply</span></span><i></i></button>
+  <button class="mini" type="button" data-pick="minor" data-v="Foodpanda setup" aria-pressed="false"><span class="th" data-ph="food"></span><span><strong>Foodpanda setup</strong><span>Food karobar ki listing</span></span><i></i></button>
  </div>
 </section>
 
-<section id="work">
- <p class="eyebrow">Sample work</p>
- <h2>Aisa dikh sakta hai aap ka brand</h2>
- <p class="sub">Yeh sab sample designs hain, kisi client ka kaam nahi.</p>
- <div class="scroller" id="scroller"></div>
- <div class="arrows"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
+<section id="packages">
+ <p class="eyebrow">Teesra qadam</p>
+ <h2>Kahan tak jana hai?</h2>
+ <p class="sub">Ek package chunein, ya chhor dein. Hum mashwara de denge.</p>
+ <div class="plans">
+  <div class="plan "><h3>Pehchaan</h3><p class="when">Ek baar ka kaam</p><ul><li>Logo aur brand ke rang</li><li>WhatsApp Business setup</li><li>3 tayyar posts</li></ul><button class="pick" type="button" data-pick="pack" data-v="Pehchaan" aria-pressed="false"><span>Yeh package chunein</span></button></div>
+  <div class="plan hot"><h3>Local to Known</h3><p class="when">6 mahine ka sath</p><ul><li>Pehchaan ka sab kuch</li><li>Famous ka sab kuch, har mahine</li><li>Aap ki apni website</li></ul><button class="pick" type="button" data-pick="pack" data-v="Local to Known" aria-pressed="false"><span>Yeh package chunein</span></button></div>
+  <div class="plan "><h3>Famous</h3><p class="when">Har mahine</p><ul><li>8 posts</li><li>2 AI reels</li><li>Captions aur posting hum karenge</li></ul><button class="pick" type="button" data-pick="pack" data-v="Famous" aria-pressed="false"><span>Yeh package chunein</span></button></div>
+ </div>
+ <p class="note">Rate WhatsApp par, aap ke kaam ke hisaab se. Ads ka kharcha package se alag hota hai.</p>
 </section>
 
-<section><div class="gal" id="gal"></div></section>
+<section id="about">
+ <p class="eyebrow">Hum kaun hain</p>
+ <h2>Call centre nahi. Seedhi baat.</h2>
+ <p class="sub">Jis se baat hogi, kaam bhi wohi karega.</p>
+ <div class="duo">
+  <div class="person y"><b>Ammar</b><p>Aap se milta hai aur aap ka logo, design aur social media sambhalta hai.</p></div>
+  <div class="person"><b>Abdullah</b><p>Aap ki reels, website aur ads banata hai.</p></div>
+ </div>
+</section>
 
-<section id="packages">
- <p class="eyebrow">Packages</p>
- <h2>Apne budget ke hisaab se</h2>
- <div class="plans">
-  <div class="plan"><h3>Monthly</h3><p class="price">Rate poochein</p><p>Har mahine ka saath.</p><ul><li>Social media posts</li><li>AI reels</li><li>WhatsApp updates</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
-  <div class="plan hot"><h3>6 months</h3><p class="price">Rate poochein</p><p>Lamba plan, lagataar growth.</p><ul><li>Monthly wala sab kuch</li><li>Ads aur strategy</li><li>Google Maps care</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
-  <div class="plan"><h3>One-time</h3><p class="price">Rate poochein</p><p>Payment pehle.</p><ul><li>Logo aur branding</li><li>Website</li><li>Foodpanda (food businesses)</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
+<section id="ask">
+ <p class="eyebrow">Dil ke sawal</p>
+ <h2>Jo aap soch rahe hain.</h2>
+ <p class="sub">Jis par tafseel chahiye, usay apne message mein daal dein.</p>
+ <div style="margin-top:24px">
+  <details class="faq"><summary>Mehnga to nahi hoga?</summary><p>Pehle mashwara free hai. Phir rate aap ke kaam ke hisaab se, shuru hone se pehle bataya jata hai.</p><button class="pick" type="button" data-pick="ask" data-v="Mehnga to nahi hoga?" aria-pressed="false"><span>Yeh bhi poochna hai</span></button></details>
+  <details class="faq"><summary>Mujhe computer nahi aata, chalega?</summary><p>Bilkul. Sab kuch WhatsApp par hota hai. Aap dekhein aur OK bolein, baqi hum karte hain.</p><button class="pick" type="button" data-pick="ask" data-v="Mujhe computer nahi aata, chalega?" aria-pressed="false"><span>Yeh bhi poochna hai</span></button></details>
+  <details class="faq"><summary>Design pasand na aaya to?</summary><p>Design final karne se pehle aap ko dikhate hain. Jo badalna ho, wahin bata dein.</p><button class="pick" type="button" data-pick="ask" data-v="Design pasand na aaya to?" aria-pressed="false"><span>Yeh bhi poochna hai</span></button></details>
+  <details class="faq"><summary>Followers ya sales ki guarantee hai?</summary><p>Nahi, aur jo guarantee de us se bachein. Hamara wada achha kaam aur waqt par kaam hai.</p><button class="pick" type="button" data-pick="ask" data-v="Followers ya sales ki guarantee hai?" aria-pressed="false"><span>Yeh bhi poochna hai</span></button></details>
+  <details class="faq"><summary>Kitne din lagenge?</summary><p>Kaam par depend karta hai. Plan ke sath hi aap ko date bata dete hain.</p><button class="pick" type="button" data-pick="ask" data-v="Kitne din lagenge?" aria-pressed="false"><span>Yeh bhi poochna hai</span></button></details>
  </div>
 </section>
 
@@ -319,23 +514,28 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  <div class="icons" id="icons2"></div>
 </div>
 
-<section class="duo" id="contact">
- <div class="big2 dk shade" style="background:#111110"><div class="slot" data-p="chai" data-t="Hands holding a cup of tea"></div><h2>Bhai se milein</h2><p>Dukaan ka naam aur area bhejein, baat wahin se shuru.</p><a class="btn y wa" href="#">WhatsApp karein</a></div>
- <div class="big2 fade" style="background:var(--bg);border:1px solid var(--line)"><div class="slot" data-p="chair" data-t="Yellow armchair beside a small table"></div><h2>Sample kaam</h2><p>Dekhein hum kis tarah ka design sochte hain.</p><a class="btn" href="#work">Dekhein</a></div>
-</section>
+<section class="final" id="final"><div class="in2">
+ <div>
+  <h2>Agla famous naam aap ka ho sakta hai.</h2>
+  <p class="sub">Aap ka message tayyar hai. Bas naam likhein aur bhej dein.</p>
+  <label>Aap ka naam<input id="fName" autocomplete="name" maxlength="60"></label>
+  <label>Karobar ka naam<input id="fBiz" autocomplete="organization" maxlength="80"></label>
+  <label>Ilaqa<input id="fArea" autocomplete="address-level3" maxlength="60"></label>
+ </div>
+ <div><p class="slip" id="slip" aria-live="polite"></p><a class="btn y" id="send" href="#" target="_blank" rel="noopener">WhatsApp par bhejein</a></div>
+</div></section>
 </main>
 
-<footer><div class="fg">
- <div><img src="img/logo.webp" alt="BrandBhai" style="height:150px;width:auto"><p class="sub">Karachi. Chhote karobar ka bada bhai.</p><p class="sub" style="font-size:.8rem">Photos: Pexels stock photos, kisi client ki nahi.</p></div>
- <ul><li><a href="#services">Services</a></li><li><a href="#work">Sample work</a></li><li><a href="#packages">Packages</a></li><li><a href="#contact">Contact</a></li></ul>
+<footer style="margin-top:28px"><div class="fg">
+ <div><img src="img/logo.webp" alt="BrandBhai" style="height:150px;width:auto"><p class="sub">Karachi. Chhote karobar ka bada bhai.</p><p style="margin-top:12px"><a class="wa" href="#"><b>WhatsApp: +92 345 2657571</b></a></p></div>
+ <ul><li><a href="#services">Services</a></li><li><a href="#work">Hamara kaam</a></li><li><a href="#packages">Packages</a></li><li><a href="#ask">Sawal</a></li><li><a href="#final">Free mashwara</a></li></ul>
 </div></footer>
 
-<a class="btn fab wa" href="#">WhatsApp</a>
-<div id="toast" role="status" hidden>WhatsApp number abhi add nahi hua. Yeh draft hai.</div>
+<a class="btn fab" id="fab" href="#final">Free mashwara</a>
 
 <script>
-// Put the number here later, digits only with country code, e.g. 92XXXXXXXXXX
-const WHATSAPP = "";
+const WHATSAPP = "923452657571";
+const HELLO = "Assalam o Alaikum BrandBhai! Mujhe apne karobar ke baare mein baat karni hai.";
 
 const K='#111110';
 const s=(b)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
@@ -363,36 +563,39 @@ const ART={
  star:p('M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z',K),
  shop:p('M14 42h72v50H14z','#fff',`stroke="${K}" stroke-width="6"`)+p('M10 18h80l4 24q-10 12-21 0q-11 12-23 0q-12 12-23 0q-11 12-21 0z',K)+'<rect x="40" y="62" width="20" height="30" fill="#111110"/>'
 };
-// sample poster: art, background, label, light text
+// photo card: photo, type of business, post headline (social media feed only), light text
 const TILES=[
- ['salon','','Salon Studio',1],['kurta','','Boutique'],['grocery','','Kiryana Store'],['mobile','','Mobile Shop'],
- ['gym','','Fit Gym'],['pharmacy','','Medical Store'],['sofa','','Furniture',1],['ring','','Jewellers',1],
- ['book','','Tuition Centre'],['cake','','Bakery',1],['food','','Burger Point',1],['shoes','','Shoe Store',1]];
-const LQ={"book": "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMABAAA4BaJbACdAEPCrSm8AD+7VgrvO+yY9hf8ER66zxoZ+mI80bF2zCPZv/I0kmLGP5Gd/6y4jhNY2N7+BM/YxiMIAAA", "cake": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoMABAAA4BaJbACdAEQCQ/+v1AAAP4fQLccUB3wcWl9h0KefEoB5/MvDUv1cVaDeN6e8qnObX3vjVoU8ODWLdTj87w9uj4enhDRfCm8tcfylsh1QHc16BWBzFDZoYx/MuMxIXAA", "chai": "UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JYwCsAB7CxvOqiCEua9UAAP7sV6bFty02ys+jt36js0KTJUTqxsNPYSYDjU427rm7hXmx+NkWP4oshpaIm6erIIVFuBzP7tanzlY4E5OAAA==", "chair": "UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JagCdACHNCB28fJ3ZygAA/t6Oc9erPMxW6q0veUINg+XwKL9ZLsAqRfdNJxLr/c0+c6E+NY8+dqT/tB6Y5WOVAgsgU42bt9gAAA==", "food": "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJbACdDiMwUWKts4KBtAA/vnIajQ8VDP3PjiV+pPzmli3m6/14GoyeyCx9s+6AVxtisNUIwHCulcd5YlK+O+wCwS1uTVjCibxzXmwzGqlcmm0q+NJW4AA", "grocery": "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMABAAA4BaJQAAXOyeVM5ySgAA/vTXs7jSXoT8n8ZdtQLvzo1GYVBDwyrYjjKJLv//7Zl2KgFBGzKZGAAAAA==", "gym": "UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoMABAAA4BaJbACdLoAAv4swiiPuAAA/up72NLnAZezO9Hdi8mNd4d9UP+N6zZZpILHCPWkWmlTYNv/xijHF3u5vKxyZf3bFBH7TFJDwhsI0535Mbxz4AAA", "kurta": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJYgCdAEfUm4LBtTCcAD+7/njS0zZJdXw/GsgG6a/+ByzQTW66MsqNtuM4Jl7rQbmYTmkFrGb94rRnF1r1oSzDQ7Gi3pNg/pmgAAA", "mobile": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMABAAA4BaJbACdAD8v0vU7CgA/owA+nf337O0fzwoskhr+JEAfhFEEHE0H4Hgkb4bPzZmtOm/cxyZxzfVrPhwb6kRr9JiSA2zMGL5DDYgAA==", "pharmacy": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJbACdLoABDAAAP7u9CehJ9/6FfJ4SpwXb/zbwWb7/Rh/KywL+kofE0x32PxbI9H0VTAAAAA=", "ring": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJaACdAEOgj226TgAAP74TfVTBj87gmwQr3vm6P73/F2nnQUMm4oeCoKD47rhSMmqxIldHQAAAA==", "salon": "UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMABAAA4BaJYwCdAEO+0kvNHAA/vDrmPdZVQQfhaV34Bj4qKAV2qegb81mlwuLgdDpFzztbQ50AAAA", "shoes": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJQBOgCFsm8zEYEIAAP72kczBxLZ+iWEBHDWE9uEhD2admk/P+V7hI3tADyOW47Mbb4tpleAAAA==", "shop": "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCw7EQXArrKQQAAP7tEDkI3nTZ/WL0+SmN8mZJO+3K5NtV8pDb6Yr8Z3CNYbosAAAA", "sofa": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJaACdAD0fmm2nr5IAAD+6u1VIHQ8Iicx1AZxPVVx208D5TDNxX3tvnHltEDSA3Mqq0mAWNl6RJozb2NRxV7aGnKBjS0WSfxkAAAA"};
+ ['salon','Barber, salon','Naya look?',1],['kurta','Boutique','Eid collection'],['grocery','Kiryana store','Aaj ka fresh'],['mobile','Mobile shop','Naye phone'],
+ ['gym','Gym','Aaj se shuru'],['pharmacy','Medical store','Khayal rakhein'],['sofa','Furniture','Ghar sajayein',1],['ring','Jewellers','Shaadi season',1],
+ ['book','Tuition centre','Admission open'],['cake','Bakery','Abhi bana hai',1],['food','Food vendor','Bhook lagi?',1],['shoes','Shoe shop','Naye size',1],['chai','Restaurant','Aaj ka khaas',1]];
+const LQ={"mphone": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMAAwAA4BaJbACdADp8n2X0AAA/owOQEqqyzpmZYGUqXCsHEiC7h2c9lPZ50CWwDv51uw3+3GdP0l75TECPeSuCGBPmGfI873mRdkSugAAAA==","mpaper": "UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoMAAwAA4BaJbACdLoAAfuZvqNIAAD+7g/36qpopRj2oMQHlqG0NeSOYs79GN4yYvWMt8dEPg/88iCp3JPqgyFEq4WdOlqT1bSfXZNXAAA=","minsta": "UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoMAAwAA4BaJaACdAD7ih1TQIAA/vNjZd415PWf4wkBXwgPJ0yc5jGnhBZ0cAdNXyyHqmwFrld/FQ6vfZ548UdsX9U2j3VTPW5z2uHDUSMrYAAA","tote": "UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoMAA8AA4BaJbACdH8AE51LbRwP3gAA/uuFcecgTcFp+FMAfw6I0xCcMfuZqY0d2xmNIdft35S0pW84DJQ68QQ9DQh17ttP22A688mYIAA=","card": "UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZQC7ACGVCWzyAD8U4o1Z/M2Rpa4jCkibqn4alS4J1PiJiBCbB5x20UauTnoH2SrYMirt2QAAA==","cups": "UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJQBOj+ADAb9sIAAA/vd4yX5XRoZ7hQFoNHIJgWUrzcvPF/m+WntTan1LIV5Z0k6/4NMLQUNurwAA","book": "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMABAAA4BaJbACdAEPCrSm8AD+7VgrvO+yY9hf8ER66zxoZ+mI80bF2zCPZv/I0kmLGP5Gd/6y4jhNY2N7+BM/YxiMIAAA", "cake": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoMABAAA4BaJbACdAEQCQ/+v1AAAP4fQLccUB3wcWl9h0KefEoB5/MvDUv1cVaDeN6e8qnObX3vjVoU8ODWLdTj87w9uj4enhDRfCm8tcfylsh1QHc16BWBzFDZoYx/MuMxIXAA", "chai": "UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JYwCsAB7CxvOqiCEua9UAAP7sV6bFty02ys+jt36js0KTJUTqxsNPYSYDjU427rm7hXmx+NkWP4oshpaIm6erIIVFuBzP7tanzlY4E5OAAA==", "chair": "UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JagCdACHNCB28fJ3ZygAA/t6Oc9erPMxW6q0veUINg+XwKL9ZLsAqRfdNJxLr/c0+c6E+NY8+dqT/tB6Y5WOVAgsgU42bt9gAAA==", "food": "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJbACdDiMwUWKts4KBtAA/vnIajQ8VDP3PjiV+pPzmli3m6/14GoyeyCx9s+6AVxtisNUIwHCulcd5YlK+O+wCwS1uTVjCibxzXmwzGqlcmm0q+NJW4AA", "grocery": "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMABAAA4BaJQAAXOyeVM5ySgAA/vTXs7jSXoT8n8ZdtQLvzo1GYVBDwyrYjjKJLv//7Zl2KgFBGzKZGAAAAA==", "gym": "UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoMABAAA4BaJbACdLoAAv4swiiPuAAA/up72NLnAZezO9Hdi8mNd4d9UP+N6zZZpILHCPWkWmlTYNv/xijHF3u5vKxyZf3bFBH7TFJDwhsI0535Mbxz4AAA", "kurta": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJYgCdAEfUm4LBtTCcAD+7/njS0zZJdXw/GsgG6a/+ByzQTW66MsqNtuM4Jl7rQbmYTmkFrGb94rRnF1r1oSzDQ7Gi3pNg/pmgAAA", "mobile": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMABAAA4BaJbACdAD8v0vU7CgA/owA+nf337O0fzwoskhr+JEAfhFEEHE0H4Hgkb4bPzZmtOm/cxyZxzfVrPhwb6kRr9JiSA2zMGL5DDYgAA==", "pharmacy": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJbACdLoABDAAAP7u9CehJ9/6FfJ4SpwXb/zbwWb7/Rh/KywL+kofE0x32PxbI9H0VTAAAAA=", "ring": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJaACdAEOgj226TgAAP74TfVTBj87gmwQr3vm6P73/F2nnQUMm4oeCoKD47rhSMmqxIldHQAAAA==", "salon": "UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMABAAA4BaJYwCdAEO+0kvNHAA/vDrmPdZVQQfhaV34Bj4qKAV2qegb81mlwuLgdDpFzztbQ50AAAA", "shoes": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJQBOgCFsm8zEYEIAAP72kczBxLZ+iWEBHDWE9uEhD2admk/P+V7hI3tADyOW47Mbb4tpleAAAA==", "shop": "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCw7EQXArrKQQAAP7tEDkI3nTZ/WL0+SmN8mZJO+3K5NtV8pDb6Yr8Z3CNYbosAAAA", "sofa": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJaACdAD0fmm2nr5IAAD+6u1VIHQ8Iicx1AZxPVVx208D5TDNxX3tvnHltEDSA3Mqq0mAWNl6RJozb2NRxV7aGnKBjS0WSfxkAAAA"};
 // tiny preview + right-sized photo for the screen
 const lq=k=>`background-image:url(data:image/webp;base64,${LQ[k]})`;
 const pic=(k,alt='',sizes='(min-width:820px) 260px,150px',a=480,b=960)=>`<img class="ph" src="img/${k}-${a}.webp" srcset="img/${k}-${a}.webp ${a}w,img/${k}-${b}.webp ${b}w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">`;
-const T=Object.fromEntries(TILES.map(t=>[t[0],t]));
-const tile=(k,style='',cls='')=>{const [,,l,dark]=T[k];return `<div class="tile photo ${dark?'dk':''} ${cls}" style="${lq(k)};${style}">${pic(k,l,cls==='big'?'(min-width:820px) 380px,240px':undefined)}<span class="tag">SAMPLE</span><b>${l}</b></div>`};
+const T=Object.fromEntries([...TILES,['tote','Bag'],['card','Card'],['cups','Cup'],['mphone','Phone'],['mpaper','Letterhead'],['minsta','Instagram']].map(t=>[t[0],t]));
+const tile=(k,style='',cls='',post=0)=>{const [,type,line,dark]=T[k],l=post?line:type;return `<div class="tile photo ${dark?'dk':''} ${cls}" style="${lq(k)};${style}">${pic(k,l,cls==='big'?'(min-width:820px) 380px,240px':undefined)}<b>${l}</b></div>`};
 const $=id=>document.getElementById(id);
 const bub=(t,col,pos)=>`<span class="bubble" style="background:${col};--b:${col};${pos}">${t}</span>`;
 
-$('fan').innerHTML=[['ring',-110,-14,18],['book',-74,-9,6],['grocery',-38,-4,0],['food',0,0,-4],['pharmacy',38,4,0],['kurta',74,9,6],['salon',110,14,18]]
+$('fan').innerHTML=[['ring',-110,-14,18],['chai',-74,-9,6],['grocery',-38,-4,0],['food',0,0,-4],['pharmacy',38,4,0],['kurta',74,9,6],['salon',110,14,18]]
  .map(([k,x,r,t],i)=>tile(k,`--x:${x}px;--r:${r}deg;--t:${t}px;z-index:${4-Math.abs(i-3)}`)).join('')
- +bub('@dukaan',K,'left:6%;top:0')+bub('@salon',K,'right:4%;top:4px');
+ +bub('Yeh kis ka hai?',K,'left:6%;top:0')+bub('Wah!',K,'right:4%;top:4px');
 $('casc').innerHTML=[['ring','left:0;top:30px'],['salon','left:19%;top:56px'],['kurta','left:38%;top:84px'],['food','left:58%;top:62px']]
- .map(([k,st])=>tile(k,st)).join('')+bub('@jewellers',K,'left:8%;top:0')+bub('@burger',K,'right:6%;top:36px');
-$('bannerArt').innerHTML=pic('shop','A corner shop glowing in the evening','(min-width:820px) 1120px,420px',900,2000);
-$('bannerArt').parentElement.style.cssText=lq('shop');
-$('stack').innerHTML=[['sofa',-12,-46],['cake',-7,-28],['mobile',-2,-10],['ring',3,8],['grocery',8,26],['food',13,44]]
- .map(([k,r,x],i)=>tile(k,`transform:translateX(${x}px) rotate(${r}deg);z-index:${i}`)).join('').replace(/<span class="tag">SAMPLE<\/span>|<b>.*?<\/b>/g,'');
-$('kit').innerHTML=['sofa','cake','mobile','ring','grocery','food'].map(k=>tile(k)).join('').replace(/<span class="tag">SAMPLE<\/span>|<b>.*?<\/b>/g,'');
-$('scroller').innerHTML=[['ring','Logo aur branding'],['cake','Social media posts'],['food','Menu / rate list'],['gym','Ad creative']]
- .map(([k,n])=>`<figure>${tile(k)}<figcaption>${n} (sample)</figcaption></figure>`).join('');
+ .map(([k,st])=>tile(k,st)).join('')+bub('Naya hai?',K,'left:8%;top:0')+bub('Kahan milega?',K,'right:6%;top:36px');
+$('stack').innerHTML=[['tote',-12,-46],['card',-7,-28],['cups',-2,-10],['mphone',3,8],['mpaper',8,26],['minsta',13,44]]
+ .map(([k,r,x],i)=>tile(k,`transform:translateX(${x}px) rotate(${r}deg);z-index:${i}`)).join('');
+$('kit').innerHTML=['tote','card','cups','mphone','mpaper','minsta'].map(k=>tile(k)).join('');
 $('gal').innerHTML=tile('sofa','','big')+['ring','pharmacy','food','grocery','salon','mobile','shoes','book'].map(k=>tile(k)).join('');
-document.querySelectorAll('.slot').forEach(e=>{e.parentElement.style.backgroundImage=lq(e.dataset.p).slice(17);e.outerHTML=pic(e.dataset.p,e.dataset.t,'(min-width:820px) 540px,320px')});
+// photo spots written in the page as data-ph
+document.querySelectorAll('[data-ph]').forEach(e=>{const k=e.dataset.ph,big=!e.classList.contains('th');if(!big)e.style.cssText=lq(k);e.innerHTML=pic(k,'',big?'(min-width:820px) 1100px,100vw':'68px')});
+// the four big services show themselves
+const layer=(k,i,alt='')=>`<div class="fade${i?'':' on'}" style="${lq(k)}">${pic(k,alt,'(min-width:820px) 540px,100vw')}</div>`;
+$('vLogo').innerHTML=[['tote','BrandBhai logo bag par'],['card','BrandBhai logo card par'],['cups','BrandBhai logo cup par']].map(([k,a],i)=>layer(k,i,a)).join('');
+$('vFeed').innerHTML=[['kurta','food','ring','grocery'],['cake','shoes','salon','sofa']].map(c=>{const h=c.map(k=>tile(k,'','',1)).join('');return `<div class="col">${h}<div aria-hidden="true">${h}</div></div>`}).join('');
+const CAPS=[['food','Ruko.'],['chai','Pehle chai.'],['cake','Phir yeh.'],['shoes','Ab chalein?']];
+$('vReel').innerHTML=CAPS.map(([k],i)=>layer(k,i)).join('')+CAPS.map(([,c],i)=>`<p class="cap${i?'':' on'}">${c}</p>`).join('')+'<div class="prog"><i></i></div>';
 const ic=a=>a.map(k=>`<span>${s(ART[k])}</span>`).join('');
-$('icons1').innerHTML=ic(['shop','chat','cam','up','pin','star']);
+$('icons1').innerHTML=ic(['shop','chat','cam','up','reel','star']);
 $('icons2').innerHTML=ic(['salon','kurta','grocery','mobile','gym','pharmacy','sofa','chai']);
 // white drawings need a dark circle
 $('icons2').querySelectorAll('span').forEach((e,i)=>e.style.background=[K,K,'#fff','#fff',K,'#fff',K,K][i]);
@@ -401,16 +604,40 @@ document.querySelectorAll('[data-art]').forEach(e=>e.insertAdjacentHTML('afterbe
 document.querySelectorAll('[data-art] .art').forEach(a=>a.style.cssText='inset:8%;width:84%;height:84%');
 document.querySelectorAll('[data-a]').forEach(e=>{if(e.parentElement.classList.contains('big2'))e.outerHTML=s(ART[e.dataset.a]);else e.innerHTML=s(ART[e.dataset.a])});
 
-document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>$('scroller').scrollBy({left:b.dataset.d*240,behavior:'smooth'}));
 const nav=$('nav'),mb=$('menuBtn');
 const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 mb.onclick=()=>setMenu(!nav.classList.contains('open'));
 nav.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
-let tm;
-document.querySelectorAll('.wa').forEach(a=>{
- if(WHATSAPP){a.href='https://wa.me/'+WHATSAPP;a.target='_blank';a.rel='noopener'}
- else a.onclick=e=>{e.preventDefault();$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3000)};
-});
+document.querySelectorAll('.wa').forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(HELLO)}`;a.target='_blank';a.rel='noopener'});
+
+// ---- choose as you go: every tap writes the WhatsApp message
+const got={major:[],minor:[],pack:[],ask:[]};
+// real words from the owners go here: 'Owner name':'what they said'
+const REVIEWS={};
+document.querySelectorAll('.work').forEach(w=>{const q=REVIEWS[w.dataset.owner];if(q){const b=document.createElement('blockquote');b.textContent='"'+q+'"';w.querySelector('h3').before(b)}});
+const val=id=>$(id).value.trim().replace(/\s+/g,' ');
+const compose=()=>{const n=val('fName'),z=val('fBiz'),a=val('fArea'),L=['Assalam o Alaikum BrandBhai!'];
+ if(n)L.push('Mera naam: '+n);if(z)L.push('Karobar: '+z);if(a)L.push('Ilaqa: '+a);
+ if(got.major.length)L.push('','Mujhe chahiye: '+got.major.join(', '));
+ if(got.minor.length)L.push('Sath mein: '+got.minor.join(', '));
+ if(got.pack.length)L.push('Package: '+got.pack[0]);
+ if(got.ask.length)L.push('','Mere sawal:',...got.ask.map(q=>'- '+q));
+ L.push('','Mujhe free mashwara chahiye.');return L.join('\n')};
+const fab=$('fab');
+const refresh=()=>{const m=compose(),n=Object.values(got).flat().length;$('slip').textContent=m;$('send').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+ fab.classList.toggle('full',n>0);fab.innerHTML=n?`<span>${n} chun liye</span><b>Message dekhein</b>`:'Free mashwara'};
+const WORD={major:['Mujhe yeh chahiye','Chun liya'],pack:['Yeh package chunein','Yeh wala chuna'],ask:['Yeh bhi poochna hai','Message mein daal diya']};
+const mark=(b,on)=>{b.setAttribute('aria-pressed',on);const w=WORD[b.dataset.pick];if(w)b.firstElementChild.textContent=w[+on]};
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick,v=b.dataset.v,on=b.getAttribute('aria-pressed')!=='true';
+ if(k==='pack'){document.querySelectorAll('[data-pick=pack]').forEach(x=>mark(x,false));got.pack=on?[v]:[]}
+ else got[k]=on?[...got[k],v]:got[k].filter(x=>x!==v);
+ mark(b,on);refresh()});
+['fName','fBiz','fArea'].forEach(i=>$(i).oninput=refresh);refresh();
+// before and after line
+const ba=$('ba'),bar=ba.querySelector('input');bar.oninput=()=>{ba.dataset.used=1;ba.style.setProperty('--x',bar.value+'%')};
+// the button steps aside for the opening buttons and for the last step
+const hide=new Set();new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)}).observe(document.querySelector('.center .sub'));
+new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)}).observe($('final'));
 
 /* ================= motion ================= */
 const root=document.documentElement,anim=root.classList.contains('anim');
@@ -424,7 +651,7 @@ document.querySelectorAll('img.ph').forEach(i=>{
 });
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)));
- document.querySelectorAll('.row,.strip').forEach(e=>io.observe(e));
+ document.querySelectorAll('.row,.strip,.view,.shot').forEach(e=>io.observe(e));
 }
 if(anim)startMotion();
 root.classList.add('ready');
@@ -436,13 +663,12 @@ function startMotion(){
    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){if(t)f.append(' ');return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}
    else if(c.nodeType===1&&c.classList.contains('ic')){c.classList.add('w');c.style.setProperty('--i',i++)}
    else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)};
- const once=all('h1,section h2,.statement p,section .sub');once.forEach(split);
+ const once=all('section h2,.statement p,section .sub');once.forEach(split);
  all('section .sub').forEach(e=>e.style.setProperty('--gap','22ms'));
  // 2. blocks slide up
  const block=(q,from)=>all(q).forEach((e,k)=>{e.classList.add('r');e.style.setProperty('--i',[...e.parentElement.children].indexOf(e)%6);if(from)e.style.setProperty('--from',typeof from==='function'?from(k):from);once.push(e)});
- block('.eyebrow');block('section .btns');block('section h3:not(.fc h3):not(.plan h3)');
- block('.chips span','scale(.6)');block('.folder');block('.fc');
- block('.scroller figure','translate3d(110px,0,0) rotate(5deg)');block('.arrows');
+ block('.eyebrow');block('section .btns');block('.folder');block('.gap>div',k=>k?'translate3d(50px,0,0) rotate(3deg)':'translate3d(-50px,0,0) rotate(-3deg)');block('.fix');block('.svc','translate3d(0,70px,0) scale(.94)');block('.ba','scale(.9)');block('.steps li');block('.chat','translate3d(0,60px,0) rotate(2deg)');
+ block('.work',k=>k?'translate3d(60px,40px,0) rotate(3deg)':'translate3d(-60px,40px,0) rotate(-3deg)');block('.mini','translate3d(0,30px,0) scale(.95)');block('.person',k=>k?'translate3d(80px,0,0)':'translate3d(-80px,0,0)');block('.faq');block('.slip','scale(.7)');
  block('.plan',k=>['translate3d(0,90px,0) rotate(-7deg)','translate3d(0,120px,0) scale(.88)','translate3d(0,90px,0) rotate(7deg)'][k]);
  all('.icons').forEach(b=>{b.classList.add('drop');once.push(b);[...b.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.style.setProperty('--dx',((i*53)%90-45)+'px');c.style.setProperty('--dr',((i*97)%240-120)+'deg')})});
  all('.fan .bubble').forEach(b=>once.push(b));
@@ -450,12 +676,10 @@ function startMotion(){
    const t=e.target;t.classList.add('in');seen.unobserve(t);setTimeout(()=>t.classList.add('done'),2200)}),{rootMargin:'0px 0px -9% 0px'});
  // hero runs on its own clock
  const hero=$('fan').closest('section'),wait=(e,ms)=>e.style.setProperty('--wait',ms+'ms');
- wait(hero.querySelector('h1'),120);hero.querySelector('h1').style.setProperty('--gap','95ms');
- wait(hero.querySelector('.sub'),1100);wait(hero.querySelector('.btns'),1250);
+ all('.say').forEach(split);
+ wait(hero.querySelector('.sub'),1100);
  $('fan').querySelectorAll('.bubble').forEach((b,i)=>wait(b,1850+i*160));
 
- const fab=document.querySelector('.fab');fab.classList.add('rest');
- new IntersectionObserver(e=>fab.classList.toggle('rest',e[0].isIntersecting)).observe(hero.querySelector('.btns'));
  // 3. scroll-linked movement. Runs off the main thread where the browser can (ScrollTimeline),
  // otherwise one small loop follows the scroll with a soft catch-up.
  let live=[],cur=scrollY,raf=0;const native='ScrollTimeline'in window;
@@ -476,6 +700,7 @@ function startMotion(){
  fan.forEach((d,i)=>d.firstChild.classList.add(i===3?'first':'deal'));
  const FAN=[[-110,18,-14],[-74,6,-9],[-38,0,-4],[0,-4,0],[38,0,4],[74,6,9],[110,18,14]],goFan={0:0,6:1,5:2,3:3};
  const STACK=[[-46,0,-12],[-28,0,-7],[-10,0,-2],[8,0,3],[26,0,8],[44,0,13]];
+ const decks={};
  const journey=(host,cards,small,ratio,midY,home,spread,targets,to)=>{
   const wide=innerWidth>=820,H=pos(host),top=H.y-H.h/2,vw=root.clientWidth,t0=pos(targets[0]),W=t0.w,F=small/W;
   const cy=top+midY,ty=targets.reduce((a,t)=>a+pos(t).y,0)/targets.length,tx=targets.reduce((a,t)=>a+pos(t).x,0)/targets.length;
@@ -490,15 +715,12 @@ function startMotion(){
    // where this card sits when the pack is still closed
    d.firstChild.style.setProperty('--home',`rotate(${-hr}deg) translate3d(${-x0/F}px,${-hy/F}px,0) scale(.96)`);
    scrub(d,s0,s1,at,18)});
+  decks[host.id]={cards,spread:[s0,s1],home:cards.map((d,i)=>[home[i][0]*spread,home[i][1],home[i][2],F]),land:cards.map((d,i)=>{const g=to(i);if(g===undefined)return null;const T=pos(targets[g]);return[T.x-H.x,T.y-cy,0,1]})};
   host.querySelectorAll('.bubble').forEach(b=>scrub(b,s0,mix(s0,s1,.18),p=>({opacity:1-p})));
   targets[0].parentElement.querySelectorAll('.bubble').forEach((b,i)=>scrub(b,mix(s0,s1,.86+i*.06),mix(s0,s1,1)+40+i*30,p=>{const e=sm(p),o=e+Math.sin(p*Math.PI)*.22;return{opacity:cl(p*5),transform:`scale(${o.toFixed(3)}) rotate(${(-14*(1-e)).toFixed(1)}deg)`}},8))};
  const build=()=>{live.forEach(a=>a.cancel());live=[];const wide=innerWidth>=820,vh=innerHeight;
   journey($('fan'),fan,wide?150:118,3/4,wide?134:112,FAN,wide?1.55:1,[...$('casc').querySelectorAll('.tile')],i=>goFan[i]);
   journey($('stack'),stack,112,1,84,STACK,1,[...$('kit').querySelectorAll('.tile')],i=>i);
-  const ban=document.querySelector('.banner'),B=pos(ban),bt=B.y-B.h/2;
-  scrub(ban,bt-vh,bt-vh*.3,p=>({transform:`scale(${mix(.84,1,sm(p))})`}),4);
-  scrub(ban.querySelector('.ph'),bt-vh,bt+B.h,p=>({transform:`scale(${mix(1.28,1.02,p)})`}));
-  all('.big2').forEach(b=>{const P=pos(b),t=P.y-P.h/2;scrub(b.querySelector('.ph'),t-vh,t+P.h,p=>({transform:`scale(${mix(1.22,1.02,p)})`}))});
   // gallery: one big photo shrinks into place, the rest open around it
   const G=pos($('gal')),gt=G.y-G.h/2,k=Math.min(1.42,G.w/pos($('gal').firstChild).w);
   [...$('gal').children].forEach((e,i)=>{const P=pos(e),dx=G.x-P.x,dy=G.y-P.y;e.style.zIndex=i?1:3;
@@ -509,6 +731,51 @@ function startMotion(){
  let rt,w=innerWidth,h=root.scrollHeight;
  const again=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===w&&Math.abs(root.scrollHeight-h)<4)return;w=innerWidth;h=root.scrollHeight;build()},180)};
  addEventListener('resize',again);if('ResizeObserver'in window)new ResizeObserver(again).observe(document.body);
+ autoplay();
+
+ // 4. nothing stays still: every photo group moves on by itself while it is on screen
+ function autoplay(){
+  const every=(el,ms,fn)=>{let on=false,busy=false;new IntersectionObserver(e=>on=e[e.length-1].isIntersecting,{threshold:.25}).observe(el);
+   el.addEventListener('pointerdown',()=>{busy=true;setTimeout(()=>busy=false,5000)},{passive:true});
+   setInterval(()=>{if(on&&!busy&&!document.hidden)fn()},ms)};
+  // hero lines
+  const says=all('.say'),order=[0,1,2,3,4,2];let at=0;
+  const say=()=>{const old=says[order[at]];at=(at+1)%order.length;const nw=says[order[at]];
+   nw.classList.add('pre');void nw.offsetWidth;nw.classList.remove('pre');old.classList.remove('on');nw.classList.add('on');
+   setTimeout(say,order[at]===2?4600:2500)};
+  setTimeout(say,3000);
+  // card decks: each card moves to the next place, the end card slips round the back
+  const step=(id)=>{const D=decks[id];if(!D)return;const y=scrollY,[s0,s1]=D.spread;const P=y<=s0+4?D.home:y>=s1-4?D.land:null;if(!P)return;
+   const ix=D.cards.map((d,i)=>i).filter(i=>P[i]).sort((a,b)=>P[a][0]-P[b][0]||a-b);
+   if(id==='stack'&&P===D.land)ix.sort((a,b)=>a-b);
+   const tiles=ix.map(i=>D.cards[i].firstChild),n=ix.length;
+   tiles.forEach((t,k)=>{const to=(k+n-1)%n,A=P[ix[k]],B=P[ix[to]],host=D.cards[ix[to]];t.classList.remove('first','deal');host.append(t);
+    const rel=`rotate(${-B[2]}deg) translate3d(${(A[0]-B[0])/B[3]}px,${(A[1]-B[1])/B[3]}px,0) rotate(${A[2]}deg)`,rest=`rotate(${-B[2]}deg) translate3d(0,0,0) rotate(${B[2]}deg)`;
+    if(k)t.animate([{transform:rel},{transform:rest}],{duration:850,easing:'cubic-bezier(.5,0,.15,1)'});
+    else t.animate([{transform:rel+' scale(1)',opacity:1},{transform:rel+' scale(.6)',opacity:0,offset:.4},{transform:rest+' scale(.6)',opacity:0,offset:.55},{transform:rest+' scale(1)',opacity:1}],{duration:850,easing:'ease-in-out'})})};
+  setTimeout(()=>every($('fan'),2600,()=>step('fan')),1600);
+  every($('casc'),2600,()=>{if(scrollY>=decks.fan.spread[1]-4)step('fan')});
+  every($('stack'),2600,()=>step('stack'));
+  every($('kit'),2400,()=>{if(scrollY>=decks.stack.spread[1]-4)step('stack')});
+  // logo lands on one thing after another; the reel cuts from shot to shot
+  const turnOn=(q,i)=>q.forEach((e,k)=>e.classList.toggle('on',k===i));
+  let lg=0;const lf=all('#vLogo .fade');every($('vLogo').parentElement,2800,()=>turnOn(lf,lg=(lg+1)%lf.length));
+  let rl=0;const rf=all('#vReel .fade'),rc=all('#vReel .cap'),pg=document.querySelector('.prog i');
+  every($('vReel'),1900,()=>{rl=(rl+1)%rf.length;turnOn(rf,rl);turnOn(rc,rl);pg.animate([{transform:`scaleX(${rl/rf.length})`},{transform:`scaleX(${(rl+1)/rf.length})`}],{duration:1900,fill:'forwards'})});
+  // the chat plays by itself, then starts again
+  const ms=all('#chat .msg');let ci=2;const fresh=()=>ms.forEach((m,k)=>m.classList.toggle('on',k<2));fresh();
+  every($('chat'),1900,()=>{if(ci<ms.length){const m=ms[ci];m.classList.add('on');const h=m.offsetHeight+9;
+    ms.slice(Math.max(0,ci-7),ci).forEach(x=>x.animate([{transform:`translate3d(0,${h}px,0)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}));
+    m.animate([{transform:'translate3d(0,24px,0) scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.3,1.4,.5,1)'})}
+   if(++ci>ms.length+3){ci=2;fresh()}});
+  // the before and after line shows once that it can move
+  const nb=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;nb.disconnect();const t0=performance.now();const go=t=>{const p=(t-t0)/2600;if(ba.dataset.used)return;ba.style.setProperty('--x',(50+Math.sin(Math.min(1,p)*Math.PI*2)*30*(1-Math.min(1,p)*.3))+'%');if(p<1)requestAnimationFrame(go);else ba.style.setProperty('--x','50%')};requestAnimationFrame(go)},{threshold:.55});nb.observe(ba);
+  // gallery: one tile at a time rolls over to a new photo
+  const keys=TILES.map(x=>x[0]),cells=[...$('gal').children].map(e=>({e,k:(e.querySelector('img').getAttribute('src').match(/img\/(\w+)-/)||[])[1]}));let q=0;const turn=[0,5,2,7,4,1,8,3,6];
+  every($('gal'),1500,()=>{const c=cells[turn[q++%turn.length]],used=cells.map(x=>x.k),free=keys.filter(k=>!used.includes(k)),k=free[q%free.length];c.k=k;
+   const box=document.createElement('div');box.className='swap';box.innerHTML=tile(k,'',c.e.classList.contains('big')?'big':'');const old=c.e.querySelector(':scope>.swap');c.e.append(box);
+   box.firstChild.animate([{transform:'translate3d(0,101%,0)'},{transform:'none'}],{duration:800,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>old&&old.remove()});
+ }
  // weak phone check: time real frames during the opening
  let f=[],p0=0;const probe=t=>{if(p0)f.push(t-p0);p0=t;if(f.length<45)requestAnimationFrame(probe);else if(f.sort((a,b)=>a-b)[30]>26)root.classList.add('lite')};
  setTimeout(()=>requestAnimationFrame(probe),300);
