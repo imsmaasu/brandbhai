@@ -1,6 +1,6 @@
 # BrandBhai website
 
-Mobile-First landing page for BrandBhai, Karachi. Plain HTML, CSS and JavaScript in one file, with no build step.
+Mobile-First landing page for BrandBhai , Karachi. Plain HTML, CSS and JavaScript in one file, with no build step.
 
 - `index.html`: the whole page, including styles, animation and fonts
 - `img/`: photos in two sizes, and the logo
