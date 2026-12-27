@@ -2,6 +2,8 @@
 
 Mobile-First landing page for BrandBhai , Karachi. Plain HTML, CSS and JavaScript in one file, with no build step.
 
+Live: https://brandbhai-theta.vercel.app
+
 - `index.html`: the whole page, including styles, animation and fonts
 - `img/`: photos in two sizes, and the logo
 
